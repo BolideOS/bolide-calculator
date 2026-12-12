@@ -1,0 +1,40 @@
+# DRAFT - not parsed by BitBake (the .draft suffix keeps it out of BBFILES).
+#
+# Install as:
+#   meta-bolide/recipes-bolide/bolide-calculator/bolide-calculator_git.bb
+# It is modelled on meta-bolide/recipes-bolide/bolide-fitness/bolide-fitness_git.bb
+# and shares ../bolide-app.inc (cmake_qt5, QML 5.12 import downgrade,
+# qml-asteroid / asteroid-generate-desktop-native DEPENDS, translations and the
+# app library in FILES).  See bolide-calculator/README.md "Integration" for
+# the other files that have to change so the stock calculator is replaced, not
+# duplicated.  Host-tested only: nothing here has been built with BitBake.
+
+SUMMARY = "BolideOS scientific calculator"
+DESCRIPTION = "Calculator with a second function layer (fn), long-press alternates \
+such as percent on the division key, and a pure-JS expression engine. Replaces \
+asteroid-calculator."
+HOMEPAGE = "https://github.com/BolideOS/bolide-calculator"
+
+# Sources are GPL-3.0-or-later.  If the layer's oe-core lacks the
+# "GPL-3.0-or-later" common-licenses entry, use "GPL-3.0-only" like
+# bolide-fitness does.
+LICENSE = "GPL-3.0-or-later"
+LIC_FILES_CHKSUM = "file://LICENSE;md5=84dcc94da3adb52b53ae4fa38fe49e5d"
+
+# With the local-source workflow (EXTERNALSRC, see README) SRC_URI/SRCREV are
+# ignored.  They only matter once the repository is published.
+SRC_URI = "git://github.com/BolideOS/bolide-calculator.git;protocol=https;branch=main"
+SRCREV = "${AUTOREV}"
+PV = "0.1+git${SRCPV}"
+
+require ../bolide-app.inc
+
+# org.bolide.ui (UiScale) is imported at runtime by every QML file; nothing
+# else is needed: the engine is plain JavaScript and the UI uses only
+# QtQuick 2.12, org.asteroid.controls and org.asteroid.utils (qml-asteroid).
+RDEPENDS:${PN} += "bolide-ui"
+
+# Optional hard guard against shipping both calculators in one image.  Enable
+# only if the stock package must stay buildable but never co-installed:
+# RCONFLICTS:${PN} = "asteroid-calculator"
+# RREPLACES:${PN} = "asteroid-calculator"

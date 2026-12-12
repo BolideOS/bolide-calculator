@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Categories=Applications;
+Exec=bolide-calculator
+Icon=ios-calculator-outline
+X-Asteroid-Center-Color=#0E2A12
+X-Asteroid-Outer-Color=#000000

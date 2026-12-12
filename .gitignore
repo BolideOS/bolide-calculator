@@ -1,0 +1,8 @@
+build/
+build-host/
+node_modules/
+__pycache__/
+
+# OE symlinks
+oe-logs
+oe-workdir
