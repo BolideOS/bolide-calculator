@@ -55,8 +55,10 @@ Item {
     readonly property color pressedFaceColor: showHold ? "#FFFFFF"
         : kind === "eq" ? "#B5D44A" : "#D7F36B"
 
-    // Both sizes scale with the shared text size; the labels shrink to fit
-    // their box, so larger text never spills into a neighbouring key.
+    // Both sizes scale with the shared text size and are capped to their box,
+    // so larger text never spills into a neighbouring key. Only labels longer
+    // than one glyph search for a fitting size: it is slow, and most of the
+    // keypad is single glyphs. Clipping would cost a draw call per label.
     readonly property real glyphBase: bigGlyph ? height * 0.5 : height * 0.34
     readonly property real hintBase: height * 0.26
     readonly property real hintBand: UiScale.textPx(hintBase) * 1.1
@@ -90,8 +92,9 @@ Item {
         }
         text: key.present ? (key.showHold ? key.cell.holdLabel : key.cell.label) : ""
         color: key.down ? "#0C0B00" : key.foreground
-        font.pixelSize: UiScale.textPx(key.glyphBase)
-        fontSizeMode: Text.Fit
+        font.pixelSize: Math.max(minimumPixelSize, Math.min(UiScale.textPx(key.glyphBase), height * 0.72))
+        fontSizeMode: text.length > 1 ? Text.Fit : Text.FixedSize
+        clip: false
         minimumPixelSize: 8
         elide: Text.ElideNone
         horizontalAlignment: Text.AlignHCenter
@@ -116,6 +119,7 @@ Item {
         color: key.down ? "#2B3300" : key.hintColor
         font.pixelSize: UiScale.textPx(key.hintBase)
         fontSizeMode: Text.Fit
+        clip: false
         minimumPixelSize: 6
         elide: Text.ElideNone
         horizontalAlignment: Text.AlignRight
