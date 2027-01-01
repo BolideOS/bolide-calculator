@@ -18,6 +18,7 @@
 import QtQuick 2.12
 import org.asteroid.controls 1.0
 import org.asteroid.utils 1.0
+import org.bolide.theme 1.0
 import org.bolide.ui 1.0
 
 // Two lines: a small expression/note line (with the DEG/RAD badge) and the
@@ -59,7 +60,7 @@ Item {
         }
         height: display.smallRowHeight
         text: display.angleText
-        color: "#E7F7A0"
+        color: AppColors.accent
         font.pixelSize: display.smallPx
         verticalAlignment: Text.AlignVCenter
     }
@@ -79,7 +80,7 @@ Item {
         }
         height: display.smallRowHeight
         text: display.error ? display.noteText : display.expressionText
-        color: display.error ? "#FFAB91" : "#E8EEC8"
+        color: display.error ? AppColors.danger : AppColors.textSoft
         font.pixelSize: display.smallPx
         elide: display.error ? Text.ElideRight : Text.ElideLeft
         horizontalAlignment: Text.AlignRight
@@ -100,7 +101,7 @@ Item {
             bottom: parent.bottom
         }
         text: display.mainText
-        color: display.error ? "#FFAB91" : "white"
+        color: display.error ? AppColors.danger : AppColors.text
         font.styleName: display.mainStyleName
         font.pixelSize: display.mainBasePx
         fontSizeMode: Text.Fit

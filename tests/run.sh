@@ -57,9 +57,10 @@ run_qml() {
         { echo "UiScale.qml not found under $UI (set BOLIDE_UI_DIR)" >&2; exit 1; }
     TMP=$(mktemp -d "${TMPDIR:-/tmp}/bolide-calc.XXXXXX")
     trap 'find "$TMP" -depth -delete' EXIT
-    # The real, unmodified UI module and its Nemo mock.
+    # The real, unmodified UI and theme modules and their Nemo mock.
     mkdir -p "$TMP/qml/org/bolide/ui"
     cp "$UI"/files/* "$TMP/qml/org/bolide/ui/"
+    cp -r "$UI/theme" "$TMP/qml/org/bolide/theme"
     QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software \
     QML2_IMPORT_PATH="$TMP/qml:$UI/tests/mock-qml:$BASE/tests/qml/stubs" \
         qmltestrunner -input "$BASE/tests/qml/tst_calculator.qml"

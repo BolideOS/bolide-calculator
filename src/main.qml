@@ -23,14 +23,12 @@
 import QtQuick 2.12
 import org.asteroid.controls 1.0
 import org.asteroid.utils 1.0
+import org.bolide.theme 1.0
 import "CalcModel.js" as Model
 import "CalcLayout.js" as Layout
 
 Application {
     id: calcwindow
-
-    centerColor: "#0E2A12"
-    outerColor: "#000000"
 
     property var calcState: Model.create()
     readonly property var calcView: Model.view(calcState)
@@ -101,7 +99,7 @@ Application {
                     rightMargin: -Dims.w(8)
                     topMargin: -content.anchors.topMargin
                 }
-                color: "#10281A"
+                color: AppColors.barFill
             }
 
             Display {

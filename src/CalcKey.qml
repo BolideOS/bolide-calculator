@@ -17,6 +17,7 @@
 
 import QtQuick 2.12
 import org.asteroid.controls 1.0
+import org.bolide.theme 1.0
 import org.bolide.ui 1.0
 
 // One keypad cell. The MouseArea fills the whole cell (the visible face is
@@ -42,18 +43,16 @@ Item {
     readonly property string kind: present ? cell.kind : "digit"
     readonly property bool bigGlyph: kind === "digit" || kind === "op"
                                      || kind === "eq" || kind === "clear"
-    readonly property color foreground: kind === "eq" ? "#0C0B00"
-        : kind === "clear" ? "#FFAB91"
-        : kind === "layer" ? "#D7F36B"
-        : kind === "op" ? "#E7F7A0" : "#FFFFFF"
-    readonly property color hintColor: kind === "eq" ? "#3D4A00" : "#D2E58A"
+    readonly property color foreground: kind === "eq" ? AppColors.primaryText
+        : kind === "clear" ? AppColors.danger
+        : kind === "digit" || kind === "fn" ? AppColors.text : AppColors.accent
+    readonly property color hintColor: kind === "eq" ? AppColors.primaryText : AppColors.textSoft
     // Every colour is fully opaque so no text or key ever shows what is
     // behind it. A press inverts the key to a light face with dark text.
-    readonly property color faceColor: kind === "eq" ? "#E6F1C8"
-        : kind === "digit" ? "#26402C"
-        : kind === "fn" || kind === "layer" ? "#1B2D20" : "#16261A"
-    readonly property color pressedFaceColor: showHold ? "#FFFFFF"
-        : kind === "eq" ? "#B5D44A" : "#D7F36B"
+    readonly property color faceColor: kind === "eq" ? AppColors.primaryFill
+        : kind === "digit" ? AppColors.buttonFill
+        : kind === "fn" || kind === "layer" ? AppColors.rowFill : AppColors.barFill
+    readonly property color pressedFaceColor: showHold ? AppColors.text : AppColors.accent
 
     // Both sizes scale with the shared text size and are capped to their box,
     // so larger text never spills into a neighbouring key. Only labels longer
@@ -91,7 +90,7 @@ Item {
             topMargin: key.hasHold && !key.showHold ? key.hintBand * (key.bigGlyph ? 0.25 : 0.85) : 0
         }
         text: key.present ? (key.showHold ? key.cell.holdLabel : key.cell.label) : ""
-        color: key.down ? "#0C0B00" : key.foreground
+        color: key.down ? AppColors.accentText : key.foreground
         font.pixelSize: Math.max(minimumPixelSize, Math.min(UiScale.textPx(key.glyphBase), height * 0.72))
         fontSizeMode: text.length > 1 ? Text.Fit : Text.FixedSize
         clip: false
@@ -116,7 +115,7 @@ Item {
         width: Math.min(implicitWidth, face.width * 0.8)
         height: key.hintBand
         text: key.hasHold ? key.cell.holdLabel : ""
-        color: key.down ? "#2B3300" : key.hintColor
+        color: key.down ? AppColors.accentText : key.hintColor
         font.pixelSize: UiScale.textPx(key.hintBase)
         fontSizeMode: Text.Fit
         clip: false
