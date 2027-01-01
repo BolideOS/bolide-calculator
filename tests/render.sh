@@ -34,7 +34,7 @@ cat > "$TMP/fonts.conf" <<EOF
 EOF
 
 mkdir -p "$TMP/qml/org/bolide/ui" "$BASE/docs"
-cp "$UI/files/qmldir" "$UI/files/UiScale.qml" "$TMP/qml/org/bolide/ui/"
+cp "$UI"/files/* "$TMP/qml/org/bolide/ui/"
 
 FONTCONFIG_FILE="$TMP/fonts.conf" \
 QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software \
